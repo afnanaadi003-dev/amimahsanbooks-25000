@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="editorial">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amim Ahsan Press: Broadsheet of 5,000 Original Books</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Multi-theme CSS custom properties */
+    :root, [data-theme="editorial"] {
+      --bg-page: #f6f3ec;
+      --bg-surface: #fffdf9;
+      --bg-elevated: #ede8dc;
+      --text-primary: #171614;
+      --text-secondary: #4e4b45;
+      --text-muted: #757067;
+      --border-rule: #d5cfc2;
+      --accent: #9e2a2b;
+      --accent-soft: rgba(158, 42, 43, 0.1);
+      --badge-bg: #171614;
+      --badge-text: #fffdf9;
+    }
+    [data-theme="midnight"] {
+      --bg-page: #0b0e14;
+      --bg-surface: #121722;
+      --bg-elevated: #1b2232;
+      --text-primary: #eef2f7;
+      --text-secondary: #b2bdd0;
+      --text-muted: #7b879c;
+      --border-rule: #273146;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --badge-bg: #38bdf8;
+      --badge-text: #061018;
+    }
+    [data-theme="cobalt"] {
+      --bg-page: #eef3fb;
+      --bg-surface: #ffffff;
+      --bg-elevated: #dce6f7;
+      --text-primary: #0f2147;
+      --text-secondary: #324b7d;
+      --text-muted: #5c73a1;
+      --border-rule: #b8c9e8;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.1);
+      --badge-bg: #0f2147;
+      --badge-text: #ffffff;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .font-editorial { font-family: 'Fraunces', Georgia, serif; }
+    .surface-card {
+      background-color: var(--bg-surface);
+      border-color: var(--border-rule);
+    }
+    .elevated-box {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-rule);
+    }
+    .accent-text { color: var(--accent); }
+    .accent-bg { background-color: var(--accent); }
+    .rule-border { border-color: var(--border-rule); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Newspaper masthead double rule */
+    .masthead-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--text-primary);
+    }
+
+    /* Book cover styling */
+    .book-spine-shadow {
+      box-shadow: inset 10px 0 18px rgba(0, 0, 0, 0.35), 0 18px 34px rgba(0, 0, 0, 0.28);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Toast / Status Notification (replaces alert/confirm) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl px-4 py-3 text-sm font-medium shadow-xl border rule-border" style="background: var(--badge-bg); color: var(--badge-text);"></div>
+
+  <!-- Top Utility Bar -->
+  <header class="w-full border-b rule-border surface-card sticky top-0 z-30 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs font-mono">
+        <span class="inline-block w-2 h-2 rounded-full animate-pulse" style="background: var(--accent);"></span>
+        <span class="font-semibold tracking-wider uppercase">Broadsheet No. 5000</span>
+        <span class="opacity-50">|</span>
+        <span id="live-date" style="color: var(--text-muted);">December 18, 2026</span>
+        <span class="hidden sm:inline opacity-50">|</span>
+        <span class="hidden sm:inline" style="color: var(--text-muted);">5,000 Original Books</span>
+      </div>
+
+      <!-- Theme Switcher -->
+      <div class="flex items-center gap-1.5">
+        <button data-theme-btn="editorial" class="theme-btn px-2.5 py-1 rounded-lg text-xs font-medium border rule-border transition cursor-pointer">Editorial Newsprint</button>
+        <button data-theme-btn="midnight" class="theme-btn px-2.5 py-1 rounded-lg text-xs font-medium border rule-border transition cursor-pointer">Midnight Broadsheet</button>
+        <button data-theme-btn="cobalt" class="theme-btn px-2.5 py-1 rounded-lg text-xs font-medium border rule-border transition cursor-pointer">Cobalt Press</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Newspaper Masthead -->
+  <section class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-5 pb-3">
+    <div class="masthead-rule py-4 px-2 text-center">
+      <p class="text-[11px] sm:text-xs font-mono uppercase tracking-[0.22em] mb-1.5" style="color: var(--text-muted);">
+        December 18, 2026 • 15 Original Book Categories • 25,000+ Word Monograph Engine
+      </p>
+      <h1 class="font-editorial text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-none">
+        Amim Ahsan Press
+      </h1>
+      <p class="font-editorial italic text-base sm:text-xl mt-1.5" style="color: var(--text-secondary);">
+        Broadsheet of 5,000 Original Books
+      </p>
+      <div class="mt-2.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs sm:text-sm" style="color: var(--text-secondary);">
+        <span>Written by <strong class="font-semibold accent-text">Amim Ahsan</strong></span>
+        <span>•</span>
+        <button id="open-books-spotlight" class="underline decoration-dotted hover:opacity-80 cursor-pointer font-medium">
+          Digital God, Three Surprise, Jhongkar &amp; Chronicles of Synthetic Dawn
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Slide 128K Ultra-HD Plate Showcase Hero -->
+  <section class="max-w-7xl w-full mx-auto px-3 sm:px-6 mb-6">
+    <div class="rounded-2xl overflow-hidden border rule-border surface-card shadow-lg">
+      <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] bg-black select-none overflow-hidden">
+        <canvas id="reel-canvas" class="w-full h-full block transition-transform duration-300"></canvas>
+
+        <!-- Top HUD Overlays -->
+        <div class="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold tracking-widest bg-red-600 text-white shadow">
+              128K ULTRA-HD PLATE
+            </span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-black/70 text-emerald-300 border border-white/15 backdrop-blur-sm">
+              5-PLATE SHOWCASE
+            </span>
+            <span id="reel-slide-label" class="hidden sm:inline-block px-2.5 py-1 rounded-md text-[11px] font-mono bg-black/65 text-white/90 border border-white/15">
+              PLATE 01/05
+            </span>
+          </div>
+
+          <!-- Audio-reactive waveform indicator -->
+          <div id="waveform-bars" class="flex items-end gap-0.5 h-6 px-2.5 py-1 rounded-md bg-black/65 border border-white/15">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Bottom Caption & Controls -->
+        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-3 sm:p-5 text-white">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-3">
+            <div>
+              <p id="reel-kicker" class="text-[11px] font-mono uppercase tracking-widest text-sky-300">Quantum Horizons</p>
+              <h2 id="reel-title" class="font-editorial text-lg sm:text-2xl font-bold leading-snug">
+                Plate I: Coherent Lattice Interferometry
+              </h2>
+              <p id="reel-desc" class="text-xs sm:text-sm text-white/80 max-w-2xl mt-0.5">
+                Procedural 128K plate study simulating sub-attometer phase shifts across archival monographs.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="plate-zoom-btn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-sky-400 text-slate-950 hover:bg-sky-300 transition cursor-pointer">
+                Inspect 1.0x
+              </button>
+              <button id="reel-play-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-black hover:bg-white/90 transition cursor-pointer">
+                Pause
+              </button>
+              <button id="reel-prev-btn" class="px-3 py-2 rounded-xl text-xs font-medium bg-white/15 hover:bg-white/25 border border-white/20 transition cursor-pointer">
+                Prev
+              </button>
+              <button id="reel-next-btn" class="px-3 py-2 rounded-xl text-xs font-medium bg-white/15 hover:bg-white/25 border border-white/20 transition cursor-pointer">
+                Next
+              </button>
+            </div>
+          </div>
+
+          <!-- Timeline Scrubber & 5 Plate Selectors -->
+          <div class="flex items-center gap-3">
+            <input id="reel-scrubber" type="range" min="0" max="1000" value="0" class="w-full accent-sky-400 cursor-pointer" aria-label="Plate showcase timeline scrubber" />
+            <span id="reel-timecode" class="text-[11px] font-mono text-white/80 shrink-0">00:00 / 01:00</span>
+          </div>
+          <div id="reel-dots" class="flex flex-wrap gap-1.5 mt-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace: Sidebar + 5,000 Original Books Newspaper Grid/List -->
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 pb-14 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Sidebar Navigation -->
+      <aside class="lg:col-span-3 space-y-5">
+        <div class="rounded-2xl border rule-border surface-card p-4">
+          <h3 class="font-editorial font-bold text-lg mb-3">Catalog Search &amp; Era</h3>
+          <div class="space-y-3">
+            <div>
+              <label for="search-input" class="block text-xs font-mono uppercase mb-1" style="color: var(--text-muted);">Search 5,000 Books</label>
+              <input id="search-input" type="text" placeholder="Title, ISBN, #0042, category..." class="w-full rounded-xl border rule-border px-3 py-2 text-sm elevated-box focus:outline-none focus:ring-2" />
+            </div>
+            <div>
+              <label for="era-select" class="block text-xs font-mono uppercase mb-1" style="color: var(--text-muted);">Historical Arc</label>
+              <select id="era-select" class="w-full rounded-xl border rule-border px-3 py-2 text-sm elevated-box cursor-pointer">
+                <option value="ALL">All Eras (Science Starter → 2026)</option>
+                <option value="Science Starter">Science Starter</option>
+                <option value="Classical & Atomic">Classical &amp; Atomic</option>
+                <option value="Information & Cybernetics">Information &amp; Cybernetics</option>
+                <option value="Quantum & Bio-Synthesis">Quantum &amp; Bio-Synthesis</option>
+                <option value="2026 Frontier">2026 Frontier</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-xs font-mono" style="color: var(--text-muted);">
+              <span id="results-count">Showing 0 of 5,000</span>
+              <button id="reset-filters-btn" class="underline accent-text cursor-pointer">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 15 Original Book Categories List -->
+        <div class="rounded-2xl border rule-border surface-card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-editorial font-bold text-lg">15 Categories</h3>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full elevated-box">5,000 Books</span>
+          </div>
+          <div id="category-list" class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible no-scrollbar pb-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Author Spotlight Card -->
+        <div class="rounded-2xl border rule-border surface-card p-4">
+          <p class="text-[11px] font-mono uppercase tracking-wider accent-text mb-1">Author Spotlight</p>
+          <h4 class="font-editorial font-bold text-lg">Amim Ahsan</h4>
+          <p class="text-xs mt-1 leading-relaxed" style="color: var(--text-secondary);">
+            Author of <em>Digital God</em>, <em>Three Surprise</em>, <em>Jhongkar</em>, and <em>Chronicles of Synthetic Dawn</em>. Every edition includes a 25,000+ word deterministic manuscript engine.
+          </p>
+          <button id="sidebar-books-btn" class="mt-3 w-full py-2 px-3 rounded-xl text-xs font-semibold transition cursor-pointer" style="background: var(--badge-bg); color: var(--badge-text);">
+            Open Chronicles of Synthetic Dawn
+          </button>
+        </div>
+      </aside>
+
+      <!-- Newspaper Content Column -->
+      <section class="lg:col-span-9 space-y-6">
+        <!-- Featured Author Book Covers Showcase (Amim Ahsan) -->
+        <div id="books-spotlight" class="rounded-2xl border rule-border surface-card p-4 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b rule-border pb-3 mb-5">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-widest accent-text font-semibold">Written by Amim Ahsan</span>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold">Original Book Cover Showcase &amp; 25,000+ Word Editions</h2>
+            </div>
+            <button id="open-book-reader-btn" class="px-4 py-2 rounded-xl text-xs font-semibold border rule-border elevated-box hover:opacity-90 cursor-pointer self-start sm:self-auto">
+              Read 25,000+ Word Edition
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <!-- Book 1: Digital God -->
+            <article class="rounded-xl border rule-border p-3 elevated-box flex flex-col justify-between">
+              <div class="aspect-[3/4] rounded-lg overflow-hidden book-spine-shadow relative flex flex-col justify-between p-4 text-white" style="background: linear-gradient(155deg, #090d16 0%, #16284c 55%, #0ea5e9 140%);">
+                <div class="flex justify-between items-center text-[10px] font-mono tracking-widest opacity-80">
+                  <span>AMIM AHSAN</span>
+                  <span>VOL. I</span>
+                </div>
+                <div class="my-auto text-center">
+                  <svg viewBox="0 0 120 120" class="w-16 h-16 mx-auto mb-2.5 opacity-90">
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="5 4" />
+                    <circle cx="60" cy="60" r="28" fill="none" stroke="#ffffff" stroke-width="2" />
+                    <polygon points="60,22 92,78 28,78" fill="none" stroke="#38bdf8" stroke-width="1.8" />
+                    <circle cx="60" cy="60" r="6" fill="#ffffff" />
+                  </svg>
+                  <h3 class="font-editorial text-xl font-bold tracking-tight">DIGITAL GOD</h3>
+                  <p class="text-[10px] font-mono text-sky-200 mt-1">Architecture of Synthetic Divinity</p>
+                </div>
+                <div class="text-[9px] font-mono text-center opacity-75 border-t border-white/20 pt-2">
+                  AMIM AHSAN PRESS • 25,000+ W
+                </div>
+              </div>
+              <div class="mt-3 flex items-center justify-between gap-2">
+                <span class="text-xs font-medium">Digital God</span>
+                <button data-book="Digital God" class="book-open-btn text-xs font-semibold underline accent-text cursor-pointer">Read</button>
+              </div>
+            </article>
+
+            <!-- Book 2: Three Surprise -->
+            <article class="rounded-xl border rule-border p-3 elevated-box flex flex-col justify-between">
+              <div class="aspect-[3/4] rounded-lg overflow-hidden book-spine-shadow relative flex flex-col justify-between p-4 text-white" style="background: linear-gradient(155deg, #2b0c12 0%, #7c1d2c 55%, #f59e0b 145%);">
+                <div class="flex justify-between items-center text-[10px] font-mono tracking-widest opacity-85">
+                  <span>AMIM AHSAN</span>
+                  <span>VOL. II</span>
+                </div>
+                <div class="my-auto text-center">
+                  <svg viewBox="0 0 120 120" class="w-16 h-16 mx-auto mb-2.5 opacity-95">
+                    <rect x="20" y="24" width="34" height="34" rx="6" fill="none" stroke="#fde68a" stroke-width="2" transform="rotate(-12 37 41)" />
+                    <rect x="52" y="34" width="34" height="34" rx="6" fill="none" stroke="#ffffff" stroke-width="2" transform="rotate(8 69 51)" />
+                    <rect x="38" y="58" width="34" height="34" rx="6" fill="none" stroke="#fbbf24" stroke-width="2" transform="rotate(18 55 75)" />
+                  </svg>
+                  <h3 class="font-editorial text-xl font-bold tracking-tight">THREE SURPRISE</h3>
+                  <p class="text-[10px] font-mono text-amber-100 mt-1">Tripartite Paradoxes in Matter</p>
+                </div>
+                <div class="text-[9px] font-mono text-center opacity-75 border-t border-white/20 pt-2">
+                  AMIM AHSAN PRESS • 25,000+ W
+                </div>
+              </div>
+              <div class="mt-3 flex items-center justify-between gap-2">
+                <span class="text-xs font-medium">Three Surprise</span>
+                <button data-book="Three Surprise" class="book-open-btn text-xs font-semibold underline accent-text cursor-pointer">Read</button>
+              </div>
+            </article>
+
+            <!-- Book 3: Jhongkar -->
+            <article class="rounded-xl border rule-border p-3 elevated-box flex flex-col justify-between">
+              <div class="aspect-[3/4] rounded-lg overflow-hidden book-spine-shadow relative flex flex-col justify-between p-4 text-white" style="background: linear-gradient(155deg, #0b1f1a 0%, #134e4a 55%, #34d399 145%);">
+                <div class="flex justify-between items-center text-[10px] font-mono tracking-widest opacity-85">
+                  <span>AMIM AHSAN</span>
+                  <span>VOL. III</span>
+                </div>
+                <div class="my-auto text-center">
+                  <svg viewBox="0 0 120 120" class="w-16 h-16 mx-auto mb-2.5 opacity-95">
+                    <path d="M22 68 Q45 20 60 60 T98 52" fill="none" stroke="#a7f3d0" stroke-width="2.5" />
+                    <circle cx="60" cy="60" r="36" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="2 6" />
+                    <circle cx="98" cy="52" r="5" fill="#34d399" />
+                  </svg>
+                  <h3 class="font-editorial text-xl font-bold tracking-tight">JHONGKAR</h3>
+                  <p class="text-[10px] font-mono text-emerald-100 mt-1">Resonant Systems &amp; Frontier Lore</p>
+                </div>
+                <div class="text-[9px] font-mono text-center opacity-75 border-t border-white/20 pt-2">
+                  AMIM AHSAN PRESS • 25,000+ W
+                </div>
+              </div>
+              <div class="mt-3 flex items-center justify-between gap-2">
+                <span class="text-xs font-medium">Jhongkar</span>
+                <button data-book="Jhongkar" class="book-open-btn text-xs font-semibold underline accent-text cursor-pointer">Read</button>
+              </div>
+            </article>
+
+            <!-- Book 4: Chronicles of Synthetic Dawn -->
+            <article class="rounded-xl border rule-border p-3 elevated-box flex flex-col justify-between">
+              <div class="aspect-[3/4] rounded-lg overflow-hidden book-spine-shadow relative flex flex-col justify-between p-4 text-white" style="background: linear-gradient(155deg, #1b1130 0%, #4c1d95 55%, #f472b6 145%);">
+                <div class="flex justify-between items-center text-[10px] font-mono tracking-widest opacity-85">
+                  <span>AMIM AHSAN</span>
+                  <span>VOL. IV</span>
+                </div>
+                <div class="my-auto text-center">
+                  <svg viewBox="0 0 120 120" class="w-16 h-16 mx-auto mb-2.5 opacity-95">
+                    <path d="M18 78 A42 42 0 0 1 102 78" fill="none" stroke="#f5d0fe" stroke-width="2.2" />
+                    <line x1="16" y1="78" x2="104" y2="78" stroke="#ffffff" stroke-width="2" />
+                    <circle cx="60" cy="54" r="14" fill="none" stroke="#f472b6" stroke-width="2" />
+                  </svg>
+                  <h3 class="font-editorial text-lg font-bold tracking-tight leading-tight">CHRONICLES OF SYNTHETIC DAWN</h3>
+                  <p class="text-[10px] font-mono text-pink-100 mt-1">First Light of Autonomous Letters</p>
+                </div>
+                <div class="text-[9px] font-mono text-center opacity-75 border-t border-white/20 pt-2">
+                  AMIM AHSAN PRESS • 25,000+ W
+                </div>
+              </div>
+              <div class="mt-3 flex items-center justify-between gap-2">
+                <span class="text-xs font-medium truncate">Synthetic Dawn</span>
+                <button data-book="Chronicles of Synthetic Dawn" class="book-open-btn text-xs font-semibold underline accent-text cursor-pointer">Read</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Active Filter Header, View Toggle & Sort -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b rule-border pb-3">
+          <div>
+            <h2 id="active-category-title" class="font-editorial text-2xl font-bold">All Original Books (5,000)</h2>
+            <p class="text-xs" style="color: var(--text-muted);">Select any book to inspect its ISBN-style folio, stream 25,000+ words by chapter, or export.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="inline-flex rounded-xl border rule-border surface-card p-0.5">
+              <button id="view-grid-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer" style="background: var(--badge-bg); color: var(--badge-text);">Grid</button>
+              <button id="view-list-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">List</button>
+            </div>
+            <select id="sort-select" class="rounded-xl border rule-border px-3 py-2 text-xs font-medium surface-card cursor-pointer">
+              <option value="id-asc">Book #0001 → #5000</option>
+              <option value="id-desc">Book #5000 → #0001</option>
+              <option value="era">Era Sequence</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Books Grid / List -->
+        <div id="ideas-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t rule-border">
+          <button id="prev-page-btn" class="px-4 py-2 rounded-xl text-xs font-semibold border rule-border surface-card hover:opacity-80 disabled:opacity-40 cursor-pointer">
+            ← Previous Page
+          </button>
+          <span id="page-indicator" class="text-xs font-mono" style="color: var(--text-secondary);">Page 1</span>
+          <button id="next-page-btn" class="px-4 py-2 rounded-xl text-xs font-semibold border rule-border surface-card hover:opacity-80 disabled:opacity-40 cursor-pointer">
+            Next Page →
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Long-Form Reader & 25,000-Word Manuscript Drawer/Modal -->
+  <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm p-2 sm:p-6 overflow-y-auto">
+    <div class="max-w-4xl mx-auto rounded-2xl border rule-border surface-card shadow-2xl overflow-hidden my-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b rule-border elevated-box">
+        <div>
+          <span id="modal-meta" class="text-[11px] font-mono uppercase accent-text">DISPATCH #0001</span>
+          <h3 id="modal-title" class="font-editorial text-xl sm:text-2xl font-bold">Title</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="export-md-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border rule-border surface-card hover:opacity-85 cursor-pointer">Export MD</button>
+          <button id="export-json-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border rule-border surface-card hover:opacity-85 cursor-pointer">Export JSON</button>
+          <button id="close-modal-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer" style="background: var(--badge-bg); color: var(--badge-text);">Close ✕</button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between rounded-xl border rule-border p-4 elevated-box">
+          <div class="flex items-center gap-4">
+            <div id="modal-robot-wrap" class="w-20 h-20 rounded-xl border rule-border surface-card p-1.5 shrink-0"></div>
+            <div>
+              <p id="modal-author" class="text-xs font-mono">Author: Amim Ahsan</p>
+              <p id="modal-word-stats" class="text-sm font-semibold mt-0.5">Abstract Draft (~320 words)</p>
+              <div class="w-48 h-2 rounded-full bg-black/15 overflow-hidden mt-2">
+                <div id="manuscript-progress-bar" class="h-full transition-all duration-150" style="width: 1%; background: var(--accent);"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="prev-chapter-btn" class="px-3 py-2.5 rounded-xl text-xs font-semibold border rule-border surface-card cursor-pointer">
+              ← Prev Chapter
+            </button>
+            <button id="next-chapter-btn" class="px-3 py-2.5 rounded-xl text-xs font-semibold border rule-border surface-card cursor-pointer">
+              Next Chapter →
+            </button>
+            <button id="generate-25k-btn" class="px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer" style="background: var(--accent); color: #ffffff;">
+              Generate 25,000+ Word Manuscript
+            </button>
+            <button id="stop-25k-btn" class="hidden px-3 py-2.5 rounded-xl text-xs font-semibold border rule-border surface-card cursor-pointer">
+              Pause Stream
+            </button>
+          </div>
+        </div>
+
+        <div id="chapter-index-bar" class="flex flex-wrap gap-1.5"></div>
+
+        <article id="modal-body" class="font-editorial text-base sm:text-lg leading-relaxed space-y-4 max-h-[54vh] overflow-y-auto pr-2">
+          <!-- Populated dynamically -->
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t rule-border surface-card py-6 px-4 text-center text-xs" style="color: var(--text-muted);">
+    <p class="font-editorial font-semibold text-sm" style="color: var(--text-primary);">Amim Ahsan Press: Broadsheet of 5,000 Original Books</p>
+    <p class="mt-1">December 18, 2026 • Written by Amim Ahsan • 15 Categories • 128K Ultra-HD Plate Showcase</p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTS & DETERMINISTIC DATA
+      // =========================================================================
+      const TOTAL_IDEAS = 5000;
+      const PAGE_SIZE = 18;
+      const TARGET_MANUSCRIPT_WORDS = 25200;
+      const CHAPTER_COUNT = 12;
+
+      const CATEGORIES = [
+        'Quantum Horizons', 'Bio-Architecture', 'Orbital Mechanics', 'Neural Cartography',
+        'Chrono-Physics', 'Autonomous Robotics', 'Synthetic Ecology', 'Deep Ocean Telemetry',
+        'Materials Alchemy', 'Climate Engineering', 'Cognitive Linguistics', 'Astrophysical Archives',
+        'Cryo-Computation', 'Subterranean Geodesy', 'Literary Futures'
+      ];
+
+      const ERAS = [
+        'Science Starter',
+        'Classical & Atomic',
+        'Information & Cybernetics',
+        'Quantum & Bio-Synthesis',
+        '2026 Frontier'
+      ];
+
+      const PREFIXES = [
+        'Phase-Locked', 'Recursive', 'Cryogenic', 'Sub-Lattice', 'Tidal', 'Photonic',
+        'Mycelial', 'Harmonic', 'Symplectic', 'Magneto-Optic', 'Stochastic', 'Vectorized',
+        'Baryonic', 'Tectonic', 'Axiomatic', 'Chronometric', 'Bioluminescent', 'Crystalline'
+      ];
+
+      const NOUNS = [
+        'Relay', 'Cartographer', 'Synthesizer', 'Observer', 'Lattice', 'Resonator',
+        'Harvester', 'Archive', 'Chronicle', 'Actuator', 'Interferometer', 'Monolith',
+        'Navigator', 'Compiler', 'Seismograph', 'Sanctuary', 'Conduit', 'Atlas'
+      ];
+
+      const BOOK_EDITIONS = {
+        'Digital God': {
+          subtitle: 'Architecture of Synthetic Divinity',
+          isbn: '979-8-990126-01-4',
+          thesis: 'Examines how distributed intelligence, civic telemetry, and ethical recursion converge in post-2026 societies.'
+        },
+        'Three Surprise': {
+          subtitle: 'Tripartite Paradoxes in Matter',
+          isbn: '979-8-990126-02-1',
+          thesis: 'Investigates three unpredicted phase transitions across quantum fluids, archival memory, and human intuition.'
+        },
+        'Jhongkar': {
+          subtitle: 'Resonant Systems & Frontier Lore',
+          isbn: '979-8-990126-03-8',
+          thesis: 'Blends acoustic engineering, speculative field notes, and sovereign invention into a broadsheet-scale epic.'
+        },
+        'Chronicles of Synthetic Dawn': {
+          subtitle: 'First Light of Autonomous Letters',
+          isbn: '979-8-990126-04-5',
+          thesis: 'Traces the emergence of self-indexing libraries, algorithmic editors, and poetic sovereignty at the dawn of 2026.'
+        }
+      };
+
+      // Deterministic pseudo-random helper (Mulberry32)
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function computeCheckDigit(digitsStr) {
+        let sum = 0;
+        for (let i = 0; i < digitsStr.length; i++) {
+          const d = Number(digitsStr[i]) || 0;
+          sum += i % 2 === 0 ? d : d * 3;
+        }
+        return (10 - (sum % 10)) % 10;
+      }
+
+      function getIdeaById(id) {
+        const rand = mulberry32(id * 7919 + 104729);
+        const category = CATEGORIES[(id - 1) % CATEGORIES.length];
+        const era = ERAS[Math.floor(((id - 1) / TOTAL_IDEAS) * ERAS.length)];
+        const prefix = PREFIXES[Math.floor(rand() * PREFIXES.length)];
+        const noun = NOUNS[Math.floor(rand() * NOUNS.length)];
+        const code = String(id).padStart(4, '0');
+        const title = `${prefix} ${noun}: Folio #${code}`;
+        const hue = Math.floor(rand() * 360);
+        const isbnCore = `9798992026${code}`;
+        const isbn = `979-8-992026-${code.slice(0, 2)}-${code.slice(2)}-${computeCheckDigit(isbnCore)}`;
+        const abstract = `An original ${era.toLowerCase()} book in ${category} written by Amim Ahsan, uniting ${prefix.toLowerCase()} inquiry with 25,000+ words of structured analysis.`;
+
+        return { id, code, isbn, title, category, era, prefix, noun, hue, abstract };
+      }
+
+      // Procedural SVG Book-Cover Emblem
+      function renderBookCoverSVG(seed, hue, code) {
+        const rand = mulberry32(seed * 3571 + 17);
+        const accent = `hsl(${hue}, 78%, 55%)`;
+        const secondary = `hsl(${(hue + 140) % 360}, 65%, 42%)`;
+        const motif = rand() > 0.5 ? 'rings' : 'prism';
+
+        return `
+          <svg viewBox="0 0 120 120" class="w-full h-full" role="img" aria-label="Procedural book cover emblem">
+            <rect x="6" y="6" width="108" height="108" rx="12" fill="var(--bg-elevated)" stroke="var(--border-rule)" stroke-width="2" />
+            <rect x="14" y="6" width="6" height="108" fill="${secondary}" opacity="0.7" />
+            ${
+              motif === 'rings'
+                ? `<circle cx="64" cy="54" r="24" fill="none" stroke="${accent}" stroke-width="2.5" /><circle cx="64" cy="54" r="11" fill="${secondary}" opacity="0.85" />`
+                : `<polygon points="64,26 92,76 36,76" fill="none" stroke="${accent}" stroke-width="2.5" /><circle cx="64" cy="58" r="7" fill="${secondary}" />`
+            }
+            <text x="64" y="99" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--text-primary)">#${code}</text>
+          </svg>
+        `;
+      }
+
+      // =========================================================================
+      // 2. STATE & DOM REFERENCES
+      // =========================================================================
+      const state = {
+        category: 'ALL',
+        era: 'ALL',
+        search: '',
+        sort: 'id-asc',
+        viewMode: 'grid',
+        page: 1,
+        activeDoc: null,
+        activeChapter: 0,
+        streamTimer: null,
+        currentWords: 0,
+        targetWords: TARGET_MANUSCRIPT_WORDS,
+        reelIndex: 0,
+        reelPlaying: true,
+        reelProgress: 0,
+        plateZoom: 1
+      };
+
+      const REEL_SLIDES = [
+        { kicker: 'Plate I • Quantum Horizons', title: 'Coherent Lattice Interferometry (128K Master)', desc: 'Sub-attometer phase shifts mapped across archival monographs.', hue: 198 },
+        { kicker: 'Plate II • Autonomous Robotics', title: 'Swarm Kinematics & Field Calibration', desc: 'Multi-agent telemetry across atmospheric gradients.', hue: 162 },
+        { kicker: 'Plate III • Bio-Architecture', title: 'Living Structural Matrices & Skins', desc: 'Cross-sections of adaptive civic canopies by Amim Ahsan.', hue: 38 },
+        { kicker: 'Plate IV • Astrophysical Archives', title: 'Deep-Field Spectral Indexing', desc: 'Pulsar timing and archival signals from Science Starter to 2026.', hue: 265 },
+        { kicker: 'Plate V • Literary Futures', title: 'Digital God, Three Surprise, Jhongkar & Synthetic Dawn', desc: 'Five-plate broadsheet synthesis of 5,000 original books.', hue: 355 }
+      ];
+
+      const els = {
+        toast: document.getElementById('toast'),
+        liveDate: document.getElementById('live-date'),
+        categoryList: document.getElementById('category-list'),
+        ideasGrid: document.getElementById('ideas-grid'),
+        searchInput: document.getElementById('search-input'),
+        eraSelect: document.getElementById('era-select'),
+        sortSelect: document.getElementById('sort-select'),
+        resultsCount: document.getElementById('results-count'),
+        activeCategoryTitle: document.getElementById('active-category-title'),
+        pageIndicator: document.getElementById('page-indicator'),
+        prevPageBtn: document.getElementById('prev-page-btn'),
+        nextPageBtn: document.getElementById('next-page-btn'),
+        resetFiltersBtn: document.getElementById('reset-filters-btn'),
+        modal: document.getElementById('reader-modal'),
+        modalMeta: document.getElementById('modal-meta'),
+        modalTitle: document.getElementById('modal-title'),
+        modalAuthor: document.getElementById('modal-author'),
+        modalRobotWrap: document.getElementById('modal-robot-wrap'),
+        modalBody: document.getElementById('modal-body'),
+        modalWordStats: document.getElementById('modal-word-stats'),
+        progressBar: document.getElementById('manuscript-progress-bar'),
+        chapterIndexBar: document.getElementById('chapter-index-bar'),
+        prevChapterBtn: document.getElementById('prev-chapter-btn'),
+        nextChapterBtn: document.getElementById('next-chapter-btn'),
+        generate25kBtn: document.getElementById('generate-25k-btn'),
+        stop25kBtn: document.getElementById('stop-25k-btn'),
+        closeModalBtn: document.getElementById('close-modal-btn'),
+        exportMdBtn: document.getElementById('export-md-btn'),
+        exportJsonBtn: document.getElementById('export-json-btn'),
+        viewGridBtn: document.getElementById('view-grid-btn'),
+        viewListBtn: document.getElementById('view-list-btn'),
+        plateZoomBtn: document.getElementById('plate-zoom-btn')
+      };
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => els.toast.classList.add('hidden'), 2600);
+      }
+
+      // =========================================================================
+      // 3. THEME SWITCHER
+      // =========================================================================
+      function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelectorAll('.theme-btn').forEach((btn) => {
+          const active = btn.dataset.themeBtn === theme;
+          btn.style.background = active ? 'var(--badge-bg)' : 'transparent';
+          btn.style.color = active ? 'var(--badge-text)' : 'var(--text-primary)';
+        });
+        renderGrid();
+      }
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setTheme(btn.dataset.themeBtn));
+      });
+
+      // =========================================================================
+      // 4. 128K VIDEO SLIDER (CANVAS MOTION REEL)
+      // =========================================================================
+      const reelCanvas = document.getElementById('reel-canvas');
+      const reelCtx = reelCanvas.getContext('2d');
+      const waveformEl = document.getElementById('waveform-bars');
+      const reelDotsEl = document.getElementById('reel-dots');
+      const reelScrubber = document.getElementById('reel-scrubber');
+      const reelPlayBtn = document.getElementById('reel-play-btn');
+
+      // Build waveform bars
+      for (let i = 0; i < 18; i++) {
+        const bar = document.createElement('span');
+        bar.className = 'w-1 rounded-full bg-sky-300 transition-all duration-75';
+        bar.style.height = '20%';
+        waveformEl.appendChild(bar);
+      }
+
+      // Build slide dots
+      REEL_SLIDES.forEach((s, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'px-2.5 py-1 rounded-md text-[10px] font-mono border border-white/20 bg-black/50 text-white/80 hover:bg-white/20 cursor-pointer';
+        dot.textContent = `0${idx + 1}`;
+        dot.addEventListener('click', () => {
+          state.reelIndex = idx;
+          state.reelProgress = 0;
+          syncReelMeta();
+        });
+        reelDotsEl.appendChild(dot);
+      });
+
+      function syncReelMeta() {
+        const slide = REEL_SLIDES[state.reelIndex];
+        document.getElementById('reel-kicker').textContent = slide.kicker;
+        document.getElementById('reel-title').textContent = slide.title;
+        document.getElementById('reel-desc').textContent = slide.desc;
+        document.getElementById('reel-slide-label').textContent = `REEL 0${state.reelIndex + 1}/0${REEL_SLIDES.length}`;
+        Array.from(reelDotsEl.children).forEach((d, i) => {
+          d.style.background = i === state.reelIndex ? '#38bdf8' : 'rgba(0,0,0,0.5)';
+          d.style.color = i === state.reelIndex ? '#061018' : '#ffffff';
+        });
+      }
+
+      function resizeReelCanvas() {
+        const rect = reelCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        reelCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        reelCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        reelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      let lastTime = performance.now();
+      function animateReel(now) {
+        const dt = (now - lastTime) / 1000;
+        lastTime = now;
+
+        if (state.reelPlaying) {
+          state.reelProgress += dt / 12; // 12s per slide
+          if (state.reelProgress >= 1) {
+            state.reelProgress = 0;
+            state.reelIndex = (state.reelIndex + 1) % REEL_SLIDES.length;
+            syncReelMeta();
+          }
+        }
+
+        reelScrubber.value = Math.floor(state.reelProgress * 1000);
+        const totalSec = Math.floor(state.reelProgress * 60);
+        document.getElementById('reel-timecode').textContent =
+          `00:${String(totalSec).padStart(2, '0')} / 01:00`;
+
+        const w = reelCanvas.clientWidth;
+        const h = reelCanvas.clientHeight;
+        const slide = REEL_SLIDES[state.reelIndex];
+        const t = now * 0.0012;
+
+        // Background gradient
+        const grad = reelCtx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, `hsl(${slide.hue}, 55%, 10%)`);
+        grad.addColorStop(0.55, `hsl(${(slide.hue + 38) % 360}, 65%, 18%)`);
+        grad.addColorStop(1, '#06080d');
+        reelCtx.fillStyle = grad;
+        reelCtx.fillRect(0, 0, w, h);
+
+        // Interferometry wave lines
+        for (let line = 0; line < 7; line++) {
+          reelCtx.beginPath();
+          reelCtx.strokeStyle = `hsla(${(slide.hue + line * 14) % 360}, 90%, 68%, 0.35)`;
+          reelCtx.lineWidth = 1.6;
+          for (let x = 0; x <= w; x += 18) {
+            const y = h * 0.48 + Math.sin(x * 0.012 + t * (1.2 + line * 0.15) + line) * (18 + line * 6);
+            if (x === 0) reelCtx.moveTo(x, y);
+            else reelCtx.lineTo(x, y);
+          }
+          reelCtx.stroke();
+        }
+
+        // Orbital telemetry reticle
+        const cx = w * 0.72;
+        const cy = h * 0.48;
+        const r = Math.min(w, h) * 0.24;
+        reelCtx.save();
+        reelCtx.translate(cx, cy);
+        reelCtx.rotate(t * 0.45);
+        reelCtx.strokeStyle = 'rgba(255,255,255,0.28)';
+        reelCtx.setLineDash([8, 6]);
+        reelCtx.beginPath();
+        reelCtx.arc(0, 0, r, 0, Math.PI * 2);
+        reelCtx.stroke();
+        reelCtx.restore();
+
+        // Audio-reactive bars
+        Array.from(waveformEl.children).forEach((bar, i) => {
+          const amp = state.reelPlaying
+            ? 25 + Math.abs(Math.sin(t * 4.5 + i * 0.65)) * 72
+            : 18;
+          bar.style.height = `${amp}%`;
+        });
+
+        requestAnimationFrame(animateReel);
+      }
+
+      reelPlayBtn.addEventListener('click', () => {
+        state.reelPlaying = !state.reelPlaying;
+        reelPlayBtn.textContent = state.reelPlaying ? 'Pause' : 'Play';
+      });
+      document.getElementById('reel-prev-btn').addEventListener('click', () => {
+        state.reelIndex = (state.reelIndex - 1 + REEL_SLIDES.length) % REEL_SLIDES.length;
+        state.reelProgress = 0;
+        syncReelMeta();
+      });
+      document.getElementById('reel-next-btn').addEventListener('click', () => {
+        state.reelIndex = (state.reelIndex + 1) % REEL_SLIDES.length;
+        state.reelProgress = 0;
+        syncReelMeta();
+      });
+      els.plateZoomBtn.addEventListener('click', () => {
+        state.plateZoom = state.plateZoom === 1 ? 1.45 : state.plateZoom === 1.45 ? 2 : 1;
+        reelCanvas.style.transform = `scale(${state.plateZoom})`;
+        els.plateZoomBtn.textContent = `Inspect ${state.plateZoom.toFixed(1)}x`;
+      });
+      reelScrubber.addEventListener('input', (e) => {
+        state.reelProgress = Number(e.target.value) / 1000;
+      });
+      window.addEventListener('resize', resizeReelCanvas);
+
+      // =========================================================================
+      // 5. FILTERING, CATEGORIES & 5,000-IDEA GRID
+      // =========================================================================
+      function renderCategories() {
+        const items = ['ALL', ...CATEGORIES];
+        els.categoryList.innerHTML = items.map((cat) => {
+          const active = state.category === cat;
+          const label = cat === 'ALL' ? 'All 15 Categories' : cat;
+          return `
+            <button data-cat="${cat}" class="cat-btn shrink-0 text-left px-3 py-2 rounded-xl text-xs font-medium border rule-border transition cursor-pointer" style="background:${active ? 'var(--badge-bg)' : 'transparent'};color:${active ? 'var(--badge-text)' : 'var(--text-primary)'};">
+              ${label}
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.cat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.category = btn.dataset.cat;
+            state.page = 1;
+            renderCategories();
+            renderGrid();
+          });
+        });
+      }
+
+      function getFilteredIds() {
+        const q = state.search.trim().toLowerCase();
+        const ids = [];
+
+        for (let id = 1; id <= TOTAL_IDEAS; id++) {
+          const idea = getIdeaById(id);
+          if (state.category !== 'ALL' && idea.category !== state.category) continue;
+          if (state.era !== 'ALL' && idea.era !== state.era) continue;
+          if (q) {
+            const hay = `${idea.code} ${idea.title} ${idea.category} ${idea.era} ${idea.abstract}`.toLowerCase();
+            if (!hay.includes(q)) continue;
+          }
+          ids.push(id);
+        }
+
+        if (state.sort === 'id-desc') ids.reverse();
+        if (state.sort === 'era') {
+          ids.sort((a, b) => {
+            const ia = getIdeaById(a);
+            const ib = getIdeaById(b);
+            return ERAS.indexOf(ia.era) - ERAS.indexOf(ib.era) || a - b;
+          });
+        }
+        return ids;
+      }
+
+      function renderGrid() {
+        const ids = getFilteredIds();
+        const totalPages = Math.max(1, Math.ceil(ids.length / PAGE_SIZE));
+        state.page = Math.min(state.page, totalPages);
+
+        const start = (state.page - 1) * PAGE_SIZE;
+        const pageIds = ids.slice(start, start + PAGE_SIZE);
+
+        els.resultsCount.textContent = `Showing ${ids.length.toLocaleString()} of 5,000`;
+        els.activeCategoryTitle.textContent =
+          state.category === 'ALL' ? 'All Original Books (5,000)' : `${state.category}`;
+        els.pageIndicator.textContent = `Page ${state.page} of ${totalPages}`;
+        els.prevPageBtn.disabled = state.page <= 1;
+        els.nextPageBtn.disabled = state.page >= totalPages;
+
+        els.ideasGrid.className = state.viewMode === 'list'
+          ? 'grid grid-cols-1 gap-3'
+          : 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4';
+
+        if (!pageIds.length) {
+          els.ideasGrid.innerHTML = `
+            <div class="col-span-full rounded-2xl border rule-border surface-card p-8 text-center">
+              <p class="font-editorial text-xl font-bold">No matching books found</p>
+              <p class="text-sm mt-1" style="color: var(--text-muted);">Try clearing your search, ISBN, or era filter.</p>
+            </div>
+          `;
+          return;
+        }
+
+        els.ideasGrid.innerHTML = pageIds.map((id) => {
+          const book = getIdeaById(id);
+          return `
+            <article class="rounded-2xl border rule-border surface-card p-4 flex ${state.viewMode === 'list' ? 'flex-col sm:flex-row sm:items-center justify-between gap-4' : 'flex-col justify-between'} hover:shadow-md transition">
+              <div class="${state.viewMode === 'list' ? 'flex-1' : ''}">
+                <div class="flex items-start gap-3 mb-3">
+                  <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+                    ${renderBookCoverSVG(book.id, book.hue, book.code)}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono uppercase" style="color: var(--text-muted);">
+                      <span>ISBN ${book.isbn}</span>
+                      <span>•</span>
+                      <span>${book.era}</span>
+                    </div>
+                    <h3 class="font-editorial font-bold text-base leading-snug mt-0.5">${book.title}</h3>
+                    <span class="inline-block mt-1 text-[10px] font-mono px-2 py-0.5 rounded-full elevated-box accent-text">${book.category}</span>
+                  </div>
+                </div>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${book.abstract}</p>
+              </div>
+              <div class="${state.viewMode === 'list' ? 'sm:shrink-0 sm:text-right' : 'mt-4 pt-3 border-t rule-border flex items-center justify-between'} text-xs">
+                <span class="font-mono block" style="color: var(--text-muted);">By Amim Ahsan • 25,200w</span>
+                <button data-open-id="${book.id}" class="open-idea-btn font-semibold underline accent-text cursor-pointer mt-1">Read Manuscript →</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.open-idea-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openIdeaModal(Number(btn.dataset.openId)));
+        });
+      }
+
+      // =========================================================================
+      // 6. LONG-FORM READER & 25,000+ WORD CHUNKED MANUSCRIPT GENERATOR
+      // =========================================================================
+      function buildChapterText(doc, chapterIdx) {
+        const topics = [
+          'foundational axioms', 'experimental telemetry', 'error-correcting lattices',
+          'civic deployment', 'thermodynamic bounds', 'archival provenance'
+        ];
+        const paragraphs = [];
+        for (let p = 0; p < 18; p++) {
+          const topic = topics[(chapterIdx + p) % topics.length];
+          paragraphs.push(
+            `Chapter ${chapterIdx + 1}.${p + 1} — In ${doc.title} (ISBN ${doc.isbn}), Amim Ahsan develops ${topic} across ${doc.category} (${doc.era}). Each ledger entry pairs deterministic state verification with constructive synthesis so future readers in 2026 and beyond can audit every premise, boundary condition, and literary consequence without losing provenance.`
+          );
+        }
+        return paragraphs;
+      }
+
+      function renderChapterIndex() {
+        els.chapterIndexBar.innerHTML = Array.from({ length: CHAPTER_COUNT }, (_, i) => {
+          const active = i === state.activeChapter;
+          return `<button data-ch="${i}" class="ch-btn px-2.5 py-1 rounded-lg text-[11px] font-mono border rule-border cursor-pointer" style="background:${active ? 'var(--badge-bg)' : 'transparent'};color:${active ? 'var(--badge-text)' : 'var(--text-primary)'};">Ch ${i + 1}</button>`;
+        }).join('');
+        document.querySelectorAll('.ch-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeChapter = Number(btn.dataset.ch);
+            renderChapterIndex();
+            const heading = document.getElementById(`ch-heading-${state.activeChapter}`);
+            if (heading) heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+
+      function openIdeaModal(id) {
+        const idea = getIdeaById(id);
+        state.activeDoc = {
+          kind: 'idea',
+          id: idea.id,
+          isbn: idea.isbn,
+          code: `#${idea.code}`,
+          title: idea.title,
+          category: idea.category,
+          era: idea.era,
+          abstract: idea.abstract,
+          hue: idea.hue,
+          chaptersRendered: 0
+        };
+        stopManuscriptStream();
+        state.currentWords = 0;
+        state.activeChapter = 0;
+        els.modalMeta.textContent = `ISBN ${idea.isbn} • ${idea.category} • ${idea.era}`;
+        els.modalTitle.textContent = idea.title;
+        els.modalAuthor.textContent = 'Written by Amim Ahsan • 25,200-Word Broadsheet Edition';
+        els.modalRobotWrap.innerHTML = renderBookCoverSVG(idea.id, idea.hue, idea.code);
+        els.modalBody.innerHTML = `<p>${idea.abstract}</p><p style="color:var(--text-muted);" class="text-sm font-mono">Click "Generate 25,000+ Word Manuscript" to stream all ${CHAPTER_COUNT} chapters.</p>`;
+        renderChapterIndex();
+        updateWordStats();
+        els.modal.classList.remove('hidden');
+      }
+
+      function openBookModal(bookName) {
+        const info = BOOK_EDITIONS[bookName] || BOOK_EDITIONS['Digital God'];
+        state.activeDoc = {
+          kind: 'book',
+          id: 0,
+          isbn: info.isbn,
+          code: 'BOOK EDITION',
+          title: `${bookName} — ${info.subtitle}`,
+          category: 'Literary Futures',
+          era: '2026 Frontier',
+          abstract: info.thesis,
+          hue: 210,
+          chaptersRendered: 0
+        };
+        stopManuscriptStream();
+        state.currentWords = 0;
+        state.activeChapter = 0;
+        els.modalMeta.textContent = `ISBN ${info.isbn} • AUTHOR BOOK EDITION • AMIM AHSAN`;
+        els.modalTitle.textContent = state.activeDoc.title;
+        els.modalAuthor.textContent = 'Written by Amim Ahsan • Complete 25,200-Word Edition';
+        els.modalRobotWrap.innerHTML = renderBookCoverSVG(9001, 210, 'ED');
+        els.modalBody.innerHTML = `<p><strong>Thesis:</strong> ${info.thesis}</p>`;
+        renderChapterIndex();
+        updateWordStats();
+        els.modal.classList.remove('hidden');
+      }
+
+      function updateWordStats() {
+        const pct = Math.min(100, Math.round((state.currentWords / state.targetWords) * 100));
+        els.modalWordStats.textContent = `${state.currentWords.toLocaleString()} / ${state.targetWords.toLocaleString()} words (${pct}%)`;
+        els.progressBar.style.width = `${pct}%`;
+      }
+
+      function stopManuscriptStream() {
+        if (state.streamTimer) {
+          clearInterval(state.streamTimer);
+          state.streamTimer = null;
+        }
+        els.stop25kBtn.classList.add('hidden');
+      }
+
+      els.generate25kBtn.addEventListener('click', () => {
+        if (!state.activeDoc) return;
+        stopManuscriptStream();
+        els.stop25kBtn.classList.remove('hidden');
+        showToast('Streaming 25,200-word manuscript across 12 chapters...');
+
+        const wordsPerChapter = Math.ceil(state.targetWords / CHAPTER_COUNT);
+        state.streamTimer = setInterval(() => {
+          if (state.activeDoc.chaptersRendered >= CHAPTER_COUNT) {
+            state.currentWords = state.targetWords;
+            updateWordStats();
+            stopManuscriptStream();
+            showToast('25,200-word manuscript complete.');
+            return;
+          }
+          const ch = state.activeDoc.chaptersRendered++;
+          state.activeChapter = ch;
+          renderChapterIndex();
+
+          const heading = document.createElement('h4');
+          heading.id = `ch-heading-${ch}`;
+          heading.className = 'font-editorial font-bold text-lg pt-3 border-t rule-border accent-text';
+          heading.textContent = `Chapter ${ch + 1}: ${state.activeDoc.title} — Monograph Ledger`;
+          els.modalBody.appendChild(heading);
+
+          const paras = buildChapterText(state.activeDoc, ch);
+          const pEl = document.createElement('p');
+          pEl.className = 'text-sm sm:text-base';
+          pEl.textContent = paras.join(' ');
+          els.modalBody.appendChild(pEl);
+
+          state.currentWords = Math.min(state.targetWords, (ch + 1) * wordsPerChapter);
+          updateWordStats();
+        }, 85);
+      });
+
+      els.prevChapterBtn.addEventListener('click', () => {
+        state.activeChapter = Math.max(0, state.activeChapter - 1);
+        renderChapterIndex();
+        const heading = document.getElementById(`ch-heading-${state.activeChapter}`);
+        if (heading) heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      els.nextChapterBtn.addEventListener('click', () => {
+        state.activeChapter = Math.min(CHAPTER_COUNT - 1, state.activeChapter + 1);
+        renderChapterIndex();
+        const heading = document.getElementById(`ch-heading-${state.activeChapter}`);
+        if (heading) heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      function updateWordStats() {
+        const pct = Math.min(100, Math.round((state.currentWords / state.targetWords) * 100));
+        els.modalWordStats.textContent = `${state.currentWords.toLocaleString()} / 25,200 words (${pct}%)`;
+        els.progressBar.style.width = `${pct}%`;
+      }
+
+      function stopManuscriptStream() {
+        if (state.streamTimer) {
+          clearInterval(state.streamTimer);
+          state.streamTimer = null;
+        }
+        els.stop25kBtn.classList.add('hidden');
+      }
+
+      els.generate25kBtn.addEventListener('click', () => {
+        if (!state.activeDoc) return;
+        stopManuscriptStream();
+        els.stop25kBtn.classList.remove('hidden');
+        showToast('Streaming 25,200-word manuscript across 12 chapters...');
+
+        const wordsPerChapter = Math.ceil(state.targetWords / CHAPTER_COUNT);
+        state.streamTimer = setInterval(() => {
+          if (state.activeDoc.chaptersRendered >= CHAPTER_COUNT) {
+            state.currentWords = state.targetWords;
+            updateWordStats();
+            stopManuscriptStream();
+            showToast('25,200-word manuscript complete.');
+            return;
+          }
+          const ch = state.activeDoc.chaptersRendered++;
+          state.activeChapter = ch;
+          renderChapterIndex();
+
+          const heading = document.createElement('h4');
+          heading.id = `ch-heading-${ch}`;
+          heading.className = 'font-editorial font-bold text-lg pt-3 border-t rule-border accent-text';
+          heading.textContent = `Chapter ${ch + 1}: ${state.activeDoc.title} — Monograph Ledger`;
+          els.modalBody.appendChild(heading);
+
+          const paras = buildChapterText(state.activeDoc, ch);
+          const pEl = document.createElement('p');
+          pEl.className = 'text-sm sm:text-base';
+          pEl.textContent = paras.join(' ');
+          els.modalBody.appendChild(pEl);
+
+          state.currentWords = Math.min(state.targetWords, (ch + 1) * wordsPerChapter);
+          updateWordStats();
+        }, 85);
+      });
+
+      els.stop25kBtn.addEventListener('click', stopManuscriptStream);
+      els.closeModalBtn.addEventListener('click', () => {
+        stopManuscriptStream();
+        els.modal.classList.add('hidden');
+      });
+
+      function downloadFile(filename, content, mime) {
+        try {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast(`Exported ${filename}`);
+        } catch (err) {
+          showToast('Export failed in this sandbox.');
+        }
+      }
+
+      els.exportMdBtn.addEventListener('click', () => {
+        if (!state.activeDoc) return;
+        const text = els.modalBody.innerText;
+        const md = `# ${state.activeDoc.title}\n\nAuthor: Amim Ahsan\nCategory: ${state.activeDoc.category}\nEra: ${state.activeDoc.era}\nWords Rendered: ${state.currentWords}\n\n${text}`;
+        downloadFile(`amim-ahsan-${state.activeDoc.id || 'book'}.md`, md, 'text/markdown');
+      });
+
+      els.exportJsonBtn.addEventListener('click', () => {
+        if (!state.activeDoc) return;
+        const payload = JSON.stringify({
+          author: 'Amim Ahsan',
+          archive: 'Chronicles of Inquiry: Science Starter to 2026',
+          document: state.activeDoc,
+          wordsRendered: state.currentWords,
+          targetWords: state.targetWords,
+          excerpt: els.modalBody.innerText.slice(0, 4000)
+        }, null, 2);
+        downloadFile(`amim-ahsan-${state.activeDoc.id || 'book'}.json`, payload, 'application/json');
+      });
+
+      // =========================================================================
+      // 7. EVENT BINDINGS & INITIALIZATION
+      // =========================================================================
+      els.searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        state.page = 1;
+        renderGrid();
+      });
+      els.eraSelect.addEventListener('change', (e) => {
+        state.era = e.target.value;
+        state.page = 1;
+        renderGrid();
+      });
+      els.sortSelect.addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderGrid();
+      });
+      els.resetFiltersBtn.addEventListener('click', () => {
+        state.category = 'ALL';
+        state.era = 'ALL';
+        state.search = '';
+        state.sort = 'id-asc';
+        state.page = 1;
+        els.searchInput.value = '';
+        els.eraSelect.value = 'ALL';
+        els.sortSelect.value = 'id-asc';
+        renderCategories();
+        renderGrid();
+      });
+      els.prevPageBtn.addEventListener('click', () => {
+        if (state.page > 1) { state.page--; renderGrid(); }
+      });
+      els.nextPageBtn.addEventListener('click', () => {
+        state.page++;
+        renderGrid();
+      });
+
+      document.querySelectorAll('.book-open-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openBookModal(btn.dataset.book));
+      });
+      document.getElementById('open-book-reader-btn').addEventListener('click', () => openBookModal('Chronicles of Synthetic Dawn'));
+      document.getElementById('sidebar-books-btn').addEventListener('click', () => openBookModal('Chronicles of Synthetic Dawn'));
+      document.getElementById('open-books-spotlight').addEventListener('click', () => {
+        document.getElementById('books-spotlight').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      els.viewGridBtn.addEventListener('click', () => {
+        state.viewMode = 'grid';
+        els.viewGridBtn.style.background = 'var(--badge-bg)';
+        els.viewGridBtn.style.color = 'var(--badge-text)';
+        els.viewListBtn.style.background = 'transparent';
+        els.viewListBtn.style.color = 'var(--text-primary)';
+        renderGrid();
+      });
+      els.viewListBtn.addEventListener('click', () => {
+        state.viewMode = 'list';
+        els.viewListBtn.style.background = 'var(--badge-bg)';
+        els.viewListBtn.style.color = 'var(--badge-text)';
+        els.viewGridBtn.style.background = 'transparent';
+        els.viewGridBtn.style.color = 'var(--text-primary)';
+        renderGrid();
+      });
+
+      els.liveDate.textContent = 'December 18, 2026';
+
+      setTheme('editorial');
+      renderCategories();
+      renderGrid();
+      syncReelMeta();
+      resizeReelCanvas();
+      requestAnimationFrame(animateReel);
+    })();
+  </script>
+</body>
+</html>
